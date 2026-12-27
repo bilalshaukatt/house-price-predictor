@@ -1,0 +1,137 @@
+/* Look of the app. The var(--...) colours come from design.py */
+
+/* ---------- Page ---------- */
+html, body, .stApp, .stApp *:not([data-testid="stIconMaterial"]):not(code) {
+    font-family: 'Poppins', 'Segoe UI', sans-serif !important;
+}
+html, body {
+    background:
+        radial-gradient(circle at 15% 20%, rgba(108,92,231,0.20), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(0,206,201,0.16), transparent 42%),
+        linear-gradient(180deg, var(--page-1), var(--page-2));
+    background-attachment: fixed;
+}
+/* See-through layers, so the 3D city shows behind the app */
+.stApp, [data-testid="stMain"], [data-testid="stHeader"] {
+    background: transparent !important;
+    color: var(--text);
+}
+section[data-testid="stSidebar"] {
+    background: var(--sidebar);
+    border-right: 1px solid var(--card-border);
+    backdrop-filter: blur(14px);
+}
+footer { visibility: hidden; }
+
+/* ---------- Text ---------- */
+.stMarkdown, label, p, li, span { color: var(--text); }
+[data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li {
+    font-size: 1rem; font-weight: 500; line-height: 1.6;
+}
+[data-testid="stWidgetLabel"] p { font-weight: 600 !important; color: var(--text) !important; }
+[data-testid="stMetricLabel"] p { font-size: 0.95rem !important; font-weight: 600 !important; color: var(--muted) !important; }
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] * {
+    font-size: 1.75rem !important; font-weight: 700 !important; line-height: 1.3 !important; color: var(--text) !important;
+}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {
+    font-size: 0.92rem !important; color: var(--muted) !important; opacity: 1 !important;
+}
+.section-title {
+    font-size: 1.35rem; font-weight: 700; margin: 0.2rem 0 0.7rem; color: var(--text);
+    text-shadow: 0 0 12px var(--page-1), 0 0 4px var(--page-1);
+}
+
+/* ---------- Cards ---------- */
+[data-testid="stForm"], [data-testid="stPlotlyChart"], [data-testid="stTable"], [role="tablist"],
+[data-testid="stMain"] [data-testid="stMetric"], [data-testid="stMain"] [data-testid="stCaptionContainer"] {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    backdrop-filter: blur(14px);
+}
+[data-testid="stForm"] { padding: 1.2rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.18); }
+[data-testid="stMain"] [data-testid="stMetric"] { padding: 0.8rem 1rem; box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+[data-testid="stMain"] [data-testid="stCaptionContainer"] { padding: 0.35rem 0.7rem; border-radius: 10px; }
+[data-testid="stPlotlyChart"], [data-testid="stTable"] { overflow: hidden; }
+[data-testid="stTable"] :is(th, td), [data-testid="stTable"] :is(th, td) * { color: var(--text) !important; font-size: 0.95rem !important; }
+[role="tablist"] { padding: 0.2rem 1rem; border-radius: 14px 14px 0 0; }
+[role="tab"] p { font-size: 1.05rem !important; font-weight: 600 !important; }
+
+/* ---------- Title banner ---------- */
+.hero-banner {
+    position: relative; overflow: hidden;
+    background: linear-gradient(120deg, #5546cf, #067f8b);
+    padding: 2.6rem 2.2rem; margin-bottom: 1.8rem; border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(108,92,231,0.35), inset 0 1px 0 rgba(255,255,255,0.25);
+    transform: perspective(900px) rotateX(1.5deg);
+}
+/* Two soft lights floating in the banner */
+.hero-banner::before, .hero-banner::after {
+    content: ""; position: absolute; width: 170px; height: 170px; border-radius: 50%;
+    background: rgba(255,255,255,0.3); filter: blur(30px); opacity: 0.5;
+    animation: floaty 7s ease-in-out infinite;
+}
+.hero-banner::before { top: -60px; right: 10%; }
+.hero-banner::after { bottom: -70px; left: 15%; animation-delay: 2s; }
+@keyframes floaty { 50% { transform: translateY(-14px); } }
+
+.hero-title, .hero-sub, .hero-badges { position: relative; }
+.hero-title { font-size: 2.6rem; font-weight: 800; color: white; text-shadow: 0 4px 18px rgba(0,0,0,0.25); }
+.hero-sub { font-size: 1.1rem; font-weight: 500; margin-top: 0.5rem; color: white; text-shadow: 0 1px 6px rgba(0,0,0,0.45); }
+.hero-sub b { font-weight: 700; }
+.hero-badges span {
+    display: inline-block; margin: 1rem 0.5rem 0 0; padding: 0.3rem 0.85rem;
+    font-size: 0.9rem; font-weight: 600; color: white;
+    background: rgba(10,14,35,0.45); border: 1px solid rgba(255,255,255,0.3); border-radius: 999px;
+}
+
+/* ---------- Result banner ---------- */
+.result-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 1.6rem 1.8rem; margin: 0.8rem 0 1.2rem; border-radius: 20px;
+    backdrop-filter: blur(14px); box-shadow: 0 14px 34px rgba(0,0,0,0.22);
+    animation: appear 0.45s ease-in;
+}
+.result-banner.expensive { background: linear-gradient(120deg, rgba(255,118,117,0.28), rgba(253,203,110,0.20)); border: 1px solid rgba(255,118,117,0.4); }
+.result-banner.affordable { background: linear-gradient(120deg, rgba(0,206,201,0.24), rgba(0,229,160,0.20)); border: 1px solid rgba(0,229,160,0.4); }
+.result-label { font-size: 1.7rem; font-weight: 800; color: var(--text); }
+.result-price { font-size: 1.8rem; font-weight: 800; text-align: right; }
+.result-price small { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text); }
+.expensive .result-price { color: var(--expensive); }
+.affordable .result-price { color: var(--affordable); }
+@keyframes appear { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- Buttons ---------- */
+.stApp button[kind] { border-radius: 12px !important; transition: transform 0.12s ease; }
+.stApp button[kind]:hover { transform: translateY(-2px); }
+.stApp button[kind] p { font-weight: 700 !important; }
+[data-testid="stBaseButton-primaryFormSubmit"] {
+    background: linear-gradient(135deg, #5546cf, #067f8b) !important; border: none !important;
+    box-shadow: 0 8px 24px rgba(108,92,231,0.4) !important;
+}
+[data-testid="stBaseButton-primaryFormSubmit"] p { color: white !important; }
+[data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-secondaryFormSubmit"] {
+    background: var(--card) !important; border: 1px solid var(--input-border) !important;
+}
+[data-testid="stDownloadButton"] button { background: linear-gradient(135deg, #FDCB6E, #ff9d8a) !important; border: none !important; }
+[data-testid="stDownloadButton"] button p { color: #241a00 !important; }
+
+/* ---------- Form boxes, dropdowns, checkboxes ---------- */
+[data-testid="stSelectbox"] [data-baseweb="select"] > div, [data-testid="stSelectbox"] [role="group"],
+[data-testid="stNumberInputContainer"], [data-testid="stNumberInputContainer"] :is(div, input, button) {
+    background: var(--input) !important; color: var(--text) !important; border-color: var(--input-border) !important;
+}
+[data-testid="stSelectbox"] input, [data-testid="stNumberInputContainer"] input {
+    color: var(--text) !important; -webkit-text-fill-color: var(--text);
+    font-size: 1rem !important; font-weight: 600 !important;
+}
+[data-testid="stSelectbox"] svg, [data-testid="stNumberInputContainer"] svg { color: var(--text) !important; fill: var(--text); }
+[role="listbox"] { background: var(--input) !important; }
+[role="option"], [role="option"] * { color: var(--text) !important; font-family: 'Poppins', sans-serif !important; }
+[role="option"]:hover, [role="option"][aria-selected="true"] { background: rgba(108,92,231,0.35) !important; }
+
+[data-testid="stCheckbox"] label:has(input:not([role="switch"])) > div:not([data-testid]) { background-color: var(--input); border: 2px solid var(--muted); }
+[data-testid="stCheckbox"] label:has(input:not([role="switch"]):checked) > div:not([data-testid]) { background-color: #6C5CE7; border-color: #6C5CE7; }
+[data-testid="stCheckbox"] label:has(input[role="switch"]) > div:not([data-testid]) { background-color: #8a90a8; }
+[data-testid="stCheckbox"] label:has(input[role="switch"]:checked) > div:not([data-testid]) { background-color: #6C5CE7; }
+[data-testid="stCheckbox"] label:has(input[role="switch"]) > div:not([data-testid]) > div { background-color: white; }
